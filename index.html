@@ -2,10 +2,35 @@
 <html lang="es-CO">
 
 <head>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RZECG7MLFJ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-RZECG7MLFJ', {
+      'send_page_view': true,
+      'page_title': 'Mariachi En El Oriente Antioqueño Rionegro, Marinilla, el carmen de vivoral | Serenatas y Eventos'
+    });
+
+    // 🔹 Track de clics en WhatsApp (CONVERSIÓN IMPORTANTE)
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('a[href*="wa.me/573012710046"]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          gtag('event', 'whatsapp_click', {
+            'event_category': 'conversion',
+            'event_label': 'solicitud_mariachi',
+            'value': 1
+          });
+        });
+      });
+    });
+  </script>
+  
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- ✅ VERIFICACIÓN GOOGLE SEARCH CONSOLE -->
+  <!-- ✅ VERIFICACIÓN GOOGLE SEARCH CONSOLE -->
   <meta name="google-site-verification" content="google3070fc37c4036db1.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
