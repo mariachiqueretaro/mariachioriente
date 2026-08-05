@@ -1,9 +1,60 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset 
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  
   <url>
     <loc>https://mariachiqueretaro.github.io/mariachioriente/</loc>
-    <lastmod>2026-04-16</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-08-06</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    
+    <!-- Hreflang para SEO internacional -->
+    <xhtml:link rel="alternate" hreflang="es-co" href="https://mariachiqueretaro.github.io/mariachioriente/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mariachiqueretaro.github.io/mariachioriente/"/>
+    
+    <!-- Imágenes importantes para SEO visual -->
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80</image:loc>
+      <image:title>Mariachi Querétaro en evento en Rionegro, Oriente Antioqueño</image:title>
+      <image:caption>Grupo de mariachi profesional tocando en evento especial en Rionegro, Antioquia</image:caption>
+    </image:image>
+    
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:title>Serenata con mariachi en el Oriente Antioqueño</image:title>
+      <image:caption>Mariachi profesional en serenata nocturna - Rionegro, Marinilla y Guatapé</image:caption>
+    </image:image>
+    
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80</image:loc>
+      <image:title>Trompetas de mariachi en evento</image:title>
+      <image:caption>Trompetistas del Mariachi Querétaro en evento especial en Antioquia</image:caption>
+    </image:image>
+    
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1516223024559-57d0c2a58309?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80</image:loc>
+      <image:title>Guitarrón de mariachi profesional</image:title>
+      <image:caption>Instrumentos tradicionales del mariachi mexicano</image:caption>
+    </image:image>
+    
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1459749411175-04bf5292ceea?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=900&amp;q=80</image:loc>
+      <image:title>Boda con mariachi en vivo</image:title>
+      <image:caption>Mariachi para bodas en Guatapé y Oriente Antioqueño</image:caption>
+    </image:image>
+    
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1506157786151-b8491531f063?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=900&amp;q=80</image:loc>
+      <image:title>Fiesta con mariachi profesional</image:title>
+      <image:caption>Mariachi animando eventos corporativos y fiestas en Antioquia</image:caption>
+    </image:image>
+    
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1511193321685-80df8fa7cf31?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=900&amp;q=80</image:loc>
+      <image:title>Serenata nocturna con mariachi</image:title>
+      <image:caption>Serenata romántica de amor con mariachi en Rionegro</image:caption>
+    </image:image>
   </url>
 </urlset>
