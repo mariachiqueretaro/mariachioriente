@@ -2,7 +2,7 @@
 <html lang="es-CO">
 
 <head>
-  <!-- Google tag (gtag.js) - GA4 -->
+  <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-RZECG7MLFJ"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -26,7 +26,7 @@
       });
     });
   </script>
-  
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -1271,6 +1271,205 @@
         transform: rotate(360deg);
       }
     }
+
+    /* ===== BANNER GOOGLE REVIEWS ===== */
+    .google-review-banner {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+      box-shadow: 0 4px 20px rgba(196, 30, 58, 0.15);
+      border-bottom: 3px solid var(--secondary);
+      padding: 18px 20px;
+      z-index: 999;
+      margin-top: 70px;
+      animation: slideDown 0.6s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .google-review-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .google-review-stars {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .google-review-stars i {
+      color: var(--secondary);
+      font-size: 1.4em;
+      animation: starPulse 2s ease-in-out infinite;
+    }
+
+    .google-review-stars i:nth-child(1) {
+      animation-delay: 0s;
+    }
+
+    .google-review-stars i:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .google-review-stars i:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    .google-review-stars i:nth-child(4) {
+      animation-delay: 0.6s;
+    }
+
+    .google-review-stars i:nth-child(5) {
+      animation-delay: 0.8s;
+    }
+
+    @keyframes starPulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.1);
+      }
+    }
+
+    .rating-number {
+      font-size: 1.8em;
+      font-weight: 900;
+      color: var(--primary);
+      margin-left: 10px;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .google-review-text {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .google-review-text h3 {
+      font-size: 1.3em;
+      color: var(--dark);
+      margin-bottom: 3px;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .google-review-text p {
+      font-size: 0.95em;
+      color: #666;
+      margin: 0;
+    }
+
+    .google-review-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 25px;
+      background: linear-gradient(135deg, #4285F4 0%, #34A853 100%);
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1em;
+      transition: all 0.3s;
+      box-shadow: 0 5px 20px rgba(66, 133, 244, 0.3);
+      white-space: nowrap;
+    }
+
+    .google-review-btn:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 10px 30px rgba(66, 133, 244, 0.5);
+    }
+
+    .google-review-btn i {
+      font-size: 1.3em;
+    }
+
+    .google-review-close {
+      background: transparent;
+      border: none;
+      color: #999;
+      font-size: 1.5em;
+      cursor: pointer;
+      padding: 5px 10px;
+      transition: all 0.3s;
+      border-radius: 50%;
+    }
+
+    .google-review-close:hover {
+      color: var(--primary);
+      background: rgba(196, 30, 58, 0.1);
+      transform: rotate(90deg);
+    }
+
+    .google-review-banner.hidden {
+      display: none;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .google-review-banner {
+        padding: 15px;
+      }
+
+      .google-review-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+      }
+
+      .google-review-stars {
+        justify-content: center;
+      }
+
+      .google-review-text h3 {
+        font-size: 1.1em;
+      }
+
+      .google-review-text p {
+        font-size: 0.85em;
+      }
+
+      .google-review-close {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+      }
+
+      .google-review-btn {
+        width: 100%;
+        max-width: 250px;
+        justify-content: center;
+      }
+    }
+
+    /* ===== HERO ADJUSTMENT ===== */
+    .hero {
+      margin-top: 70px;
+      /* Ya existe */
+    }
+
+    /* Si el banner está visible, ajustar el hero */
+    .google-review-banner:not(.hidden)+.hero {
+      margin-top: 0;
+    }
   </style>
 </head>
 
@@ -1303,6 +1502,31 @@
       </div>
     </div>
   </nav>
+
+  <!-- ===== BANNER GOOGLE REVIEWS ===== -->
+  <div class="google-review-banner" id="googleReviewBanner">
+    <div class="google-review-content">
+      <div class="google-review-stars">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <div class="google-review-text">
+        <h3>¿Disfrutaste nuestro servicio?</h3>
+        <p>¡Califícanos en Google y ayúdanos a crecer!</p>
+      </div>
+      <a href="https://www.google.com/maps/search/Mariachi+Quer%C3%A9taro+del+Oriente+Antioque%C3%B1o" target="_blank"
+        rel="noopener noreferrer" class="google-review-btn" title="Calificar Mariachi Querétaro en Google">
+        <i class="fab fa-google"></i>
+        <span>Dejar Reseña</span>
+      </a>
+      <button class="google-review-close" id="closeReviewBanner" aria-label="Cerrar banner">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+  </div>
 
   <!-- Hero Section -->
   <section class="hero" id="inicio">
