@@ -1,0 +1,28 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://mariachiqueretaro.github.io/mariachioriente/sitemap.xml
+
+# Bloquear recursos innecesarios (opcional pero recomendado)
+Disallow: /*?*
+Disallow: /admin/
+Disallow: /private/
+
+# Permitir bots importantes
+User-agent: Googlebot
+Allow: /
+Allow: /*.css$
+Allow: /*.js$
+Allow: /*.jpg$
+Allow: /*.jpeg$
+Allow: /*.png$
+Allow: /*.gif$
+Allow: /*.webp$
+Allow: /*.svg$
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
