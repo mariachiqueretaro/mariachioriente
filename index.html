@@ -6,7 +6,7 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-RZECG7MLFJ"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
+    function gtag() {dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-RZECG7MLFJ', {
       'send_page_view': true,
@@ -39,9 +39,6 @@
     content="Contrata mariachi profesional en Rionegro, Marinilla y Guatapé. Serenatas de amor, bodas y cumpleaños en el Oriente Antioqueño. ¡Cotiza por WhatsApp!">
 
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-
-  <meta name="keywords"
-    content="mariachi en Rionegro, serenatas Oriente Antioqueño, contratar mariachi Antioquia, mariachi para bodas Guatapé, música mexicana en vivo">
 
   <link rel="canonical" href="https://mariachiqueretaro.github.io/mariachioriente/">
 
@@ -85,7 +82,7 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "MusicGroup",
+        "@type": ["MusicGroup", "LocalBusiness"],
         "@id": "https://mariachiqueretaro.github.io/mariachioriente/#organization",
         "name": "Mariachi Querétaro del Oriente Antioqueño",
         "alternateName": ["Mariachi en Rionegro", "Mariachi Querétaro Antioquia"],
@@ -96,10 +93,8 @@
         "url": "https://mariachiqueretaro.github.io/mariachioriente/",
         "priceRange": "$$",
         "address": {"@type": "PostalAddress", "addressRegion": "Antioquia", "addressCountry": "CO", "addressLocality": "Rionegro"},
-        "geo": {"@type": "GeoCoordinates", "addressLocality": "Rionegro", "addressRegion": "Antioquia", "addressCountry": "CO"},
         "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "08:00", "closes": "22:00"},
-        "sameAs": ["https://www.facebook.com/mariachiqueretar/", "https://www.instagram.com/mariachiqueretaro/profilecard/", "https://wa.me/573012710046"],
-        "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "127", "bestRating": "5", "worstRating": "1"}
+        "sameAs": ["https://www.facebook.com/mariachiqueretar/", "https://www.instagram.com/mariachiqueretaro/profilecard/", "https://wa.me/573012710046"]
       },
       {
         "@type": "Service",
@@ -2043,6 +2038,49 @@
       display: none;
     }
 
+    /* Corrección: doble margen cuando el banner de reseñas está visible */
+    .google-review-banner:not(.hidden)+.hero {
+      margin-top: 0;
+    }
+
+    /* ============================================
+       FAQ
+       ============================================ */
+    .faq {
+      background: var(--crema-oscuro);
+    }
+
+    .faq-list {
+      max-width: 800px;
+      margin: 0 auto;
+      display: grid;
+      gap: 15px;
+    }
+
+    .faq-item {
+      background: white;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-left: 3px solid var(--carmesi);
+      border-radius: 10px;
+      padding: 18px 22px;
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95em;
+      color: var(--negro-charro);
+    }
+
+    .faq-item p {
+      margin-top: 12px;
+      line-height: 1.7;
+      color: #4a3828;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: 1.15em;
+    }
+
     /* ============================================
        RESPONSIVE
        ============================================ */
@@ -2220,8 +2258,8 @@
         <li><a href="#nosotros" title="Sobre nosotros">Nosotros</a></li>
         <li><a href="#servicios" title="Servicios">Servicios</a></li>
         <li><a href="#repertorio" title="Repertorio">Repertorio</a></li>
-        <li><a href="#galeria" title="Galería">Galería</a></li>
         <li><a href="#cobertura" title="Cobertura">Cobertura</a></li>
+        <li><a href="#faq" title="Preguntas frecuentes">Preguntas</a></li>
         <li><a href="#contacto" title="Contacto">Contacto</a></li>
       </ul>
       <div class="mobile-menu" role="button" aria-label="Abrir menú" tabindex="0">
@@ -2244,7 +2282,8 @@
         <h3>¿Disfrutaste nuestro servicio?</h3>
         <p>¡Califícanos en Google y ayúdanos a crecer!</p>
       </div>
-      <a href="https://www.google.com/maps/search/Mariachi+Quer%C3%A9taro+del+Oriente+Antioque%C3%B1o" target="_blank"
+      <!-- TODO: reemplaza este href por el enlace de reseñas de tu ficha de Google (https://g.page/r/XXXX/review) -->
+      <a href="https://g.page/r/CYD4XnTpJPL-EAE/review" target="_blank"
         rel="noopener noreferrer" class="google-review-btn" title="Calificar Mariachi Querétaro en Google">
         <i class="fab fa-google"></i>
         <span>Dejar Reseña</span>
@@ -2671,6 +2710,35 @@
     </div>
   </section>
 
+  <!-- FAQ Section -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-overline">Preguntas Frecuentes</span>
+        <h2 class="section-title">Resolvemos tus <span class="accent">Dudas</span></h2>
+        <div class="section-divider"><i class="fas fa-question-circle" aria-hidden="true"></i></div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>¿Cuánto cuesta contratar un mariachi en Rionegro?</summary>
+          <p>Nuestros paquetes para mariachi en Rionegro y el Oriente Antioqueño inician desde $650.000 COP. El precio
+            varía según duración, ubicación y tipo de evento. ¡Escríbenos por WhatsApp para una cotización
+            personalizada!</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿En qué municipios del Oriente Antioqueño prestan servicio?</summary>
+          <p>Cubrimos Rionegro, Marinilla, Guatapé, El Peñol, La Ceja, El Retiro, Santuario, El Carmen de Viboral,
+            Guarne y más. Si tu municipio no está en la lista, consúltanos sin compromiso.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Con cuánta anticipación debo reservar el mariachi?</summary>
+          <p>Recomendamos reservar con al menos 3-5 días de anticipación. Para fechas especiales (Día de la Madre, San
+            Valentín, diciembre), sugerimos reservar con 2-3 semanas de anticipación.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <!-- Contact Section -->
   <section class="contact" id="contacto" data-aos="fade-up">
     <div class="container">
@@ -2730,8 +2798,8 @@
               <input type="tel" id="phone" name="phone" required placeholder="Tu número" autocomplete="tel">
             </div>
             <div class="form-group">
-              <label for="email">Correo Electrónico</label>
-              <input type="email" id="email" name="email" required placeholder="tu@email.com" autocomplete="email">
+              <label for="email">Correo Electrónico (opcional)</label>
+              <input type="email" id="email" name="email" placeholder="tu@email.com" autocomplete="email">
             </div>
             <div class="form-group">
               <label for="event-type">Tipo de Evento</label>
@@ -2803,11 +2871,12 @@
   <!-- Scripts -->
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script>
-    AOS.init({ duration: 1000, once: true, offset: 100 });
+    AOS.init({duration: 1000, once: true, offset: 100});
 
-    window.addEventListener('load', () => {
-      setTimeout(() => { document.getElementById('loader').classList.add('hidden'); }, 800);
-    });
+    // Loader: se oculta al cargar, o máximo a los 2.5 s aunque algún recurso externo tarde
+    const hideLoader = () => document.getElementById('loader').classList.add('hidden');
+    window.addEventListener('load', () => setTimeout(hideLoader, 800));
+    setTimeout(hideLoader, 2500);
 
     window.addEventListener('scroll', () => {
       const navbar = document.getElementById('navbar');
@@ -2819,49 +2888,68 @@
         const href = this.getAttribute('href');
         if (href === '#') return;
         e.preventDefault();
+        document.querySelector('.nav-links').classList.remove('active');
         const target = document.querySelector(href);
         if (target) {
           const offset = 80;
           const top = target.getBoundingClientRect().top + window.scrollY - offset;
-          window.scrollTo({ top, behavior: 'smooth' });
+          window.scrollTo({top, behavior: 'smooth'});
         }
       });
     });
 
+    // Fecha mínima en hora LOCAL (no UTC)
+    const dateInput = document.getElementById('date');
+    function todayLocal() {
+      const t = new Date();
+      t.setMinutes(t.getMinutes() - t.getTimezoneOffset());
+      return t.toISOString().split('T')[0];
+    }
+    if (dateInput) dateInput.min = todayLocal();
+
     document.getElementById('contactForm').addEventListener('submit', function (e) {
       e.preventDefault();
-      const formData = new FormData(this);
-      const data = Object.fromEntries(formData);
+      const data = Object.fromEntries(new FormData(this));
 
-      const eventDate = new Date(data.date);
-      const today = new Date(); today.setHours(0, 0, 0, 0);
-      if (eventDate < today) {
-        alert('Por favor selecciona una fecha futura para tu evento con mariachi.');
+      // Comparación de strings YYYY-MM-DD: evita problemas de zona horaria
+      if (data.date < todayLocal()) {
+        alert('Por favor selecciona una fecha válida (hoy o futura) para tu evento con mariachi.');
         return;
       }
 
-      const message = `🎺 *Solicitud de Mariachi - Oriente Antioqueño*%0A%0A` +
-        `*Nombre:* ${data.name}%0A*Evento:* ${data.eventType}%0A*Ubicación:* ${data.location || 'Por definir'}%0A` +
-        `*Fecha:* ${data.date}%0A*Contacto:* ${data.phone} | ${data.email}%0A%0A*Mensaje:* ${data.message}%0A%0A` +
-        `Quedo atento a su respuesta. ¡Gracias!`;
+      const eventLabel = this.eventType.selectedOptions[0].text;
+      const contacto = [data.phone, data.email].filter(Boolean).join(' | ');
+      const text =
+        '🎺 *Solicitud de Mariachi - Oriente Antioqueño*\n\n' +
+        '*Nombre:* ' + data.name + '\n' +
+        '*Evento:* ' + eventLabel + '\n' +
+        '*Ubicación:* ' + (data.location || 'Por definir') + '\n' +
+        '*Fecha:* ' + data.date + '\n' +
+        '*Contacto:* ' + contacto + '\n\n' +
+        '*Mensaje:* ' + data.message + '\n\n' +
+        'Quedo atento a su respuesta. ¡Gracias!';
 
-      window.open(`https://wa.me/573012710046?text=${message}`, '_blank', 'noopener,noreferrer');
+      // Conversión: envío del formulario
+      if (typeof gtag === 'function') {
+        gtag('event', 'whatsapp_click', {
+          'event_category': 'conversion',
+          'event_label': 'formulario_mariachi',
+          'value': 1
+        });
+      }
+
+      window.open('https://wa.me/573012710046?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
       this.reset();
       alert('¡Gracias por contactar a Mariachi Querétaro! Te redirigiremos a WhatsApp para completar tu solicitud.');
     });
 
-    document.querySelector('.mobile-menu').addEventListener('click', function () {
+    const mobileMenu = document.querySelector('.mobile-menu');
+    mobileMenu.addEventListener('click', function () {
       document.querySelector('.nav-links').classList.toggle('active');
     });
-
-    document.querySelector('.mobile-menu').addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.click(); }
+    mobileMenu.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {e.preventDefault(); this.click();}
     });
-
-    const dateInput = document.getElementById('date');
-    if (dateInput) {
-      dateInput.min = new Date().toISOString().split('T')[0];
-    }
 
     // Cerrar banner de Google Reviews
     const closeBtn = document.getElementById('closeReviewBanner');
