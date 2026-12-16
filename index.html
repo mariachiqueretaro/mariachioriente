@@ -2928,7 +2928,9 @@
   <!-- Scripts -->
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script>
-    AOS.init({duration: 1000, once: true, offset: 100});
+    if (typeof AOS !== 'undefined') {
+      AOS.init({duration: 1000, once: true, offset: 100});
+    }
 
     // Loader: se oculta al cargar, o máximo a los 2.5 s aunque algún recurso externo tarde
     const hideLoader = () => document.getElementById('loader').classList.add('hidden');
