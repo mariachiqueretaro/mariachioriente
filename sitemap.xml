@@ -1,22 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset 
-  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-  xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mariachiqueretaro.github.io/mariachioriente/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-    
-    <!-- Hreflang para SEO internacional -->
-    <xhtml:link rel="alternate" hreflang="es-co" href="https://mariachiqueretaro.github.io/mariachioriente/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mariachiqueretaro.github.io/mariachioriente/"/>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://mariachiqueretaro.github.io/mariachioriente/mariachi-en-marinilla.html</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://mariachiqueretaro.github.io/mariachioriente/privacidad.html</loc>
     <lastmod>2026-12-16</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
   </url>
 </urlset>
