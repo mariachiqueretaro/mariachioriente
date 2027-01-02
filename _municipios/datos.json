@@ -1,0 +1,72 @@
+{
+  "marinilla": {
+    "city": "Marinilla",
+    "description": "Cotiza una serenata en Marinilla para un cumpleaños, una boda o una sorpresa en casa. Indica el barrio o la vereda y confirma el horario por WhatsApp.",
+    "hero": "Cotiza una serenata en Marinilla para un cumpleaños, una boda o una sorpresa en casa. Indica el barrio o la vereda y confirma el horario por WhatsApp. Cuéntanos el barrio o la vereda, la fecha y la hora para cotizar.",
+    "location_placeholder": "Ej. Marinilla, barrio o vereda",
+    "local_options": true
+  },
+  "el-santuario": {
+    "city": "El Santuario",
+    "description": "Serenatas de cumpleaños, aniversarios y bodas en El Santuario, Antioquia. Cotiza por WhatsApp con la fecha, la hora y el barrio o la vereda del evento.",
+    "hero": "Serenatas de cumpleaños, aniversarios y bodas en El Santuario, Antioquia. Cotiza por WhatsApp con la fecha, la hora y el barrio o la vereda del evento. Cuéntanos el barrio o la vereda, la fecha y la hora para cotizar.",
+    "location_placeholder": "Ej. El Santuario, barrio o vereda",
+    "local_options": true
+  },
+  "el-carmen-de-viboral": {
+    "city": "El Carmen de Viboral",
+    "description": "Música en vivo para cenas, aniversarios y celebraciones en el centro o en las veredas de El Carmen de Viboral. Cotiza por WhatsApp.",
+    "hero": "Música en vivo para cenas, aniversarios y celebraciones en el centro o en las veredas de El Carmen de Viboral. Cotiza por WhatsApp. Cuéntanos el barrio o la vereda, la fecha y la hora para cotizar.",
+    "location_placeholder": "Ej. El Carmen de Viboral, barrio o vereda",
+    "local_options": true
+  },
+  "la-ceja": {
+    "city": "La Ceja",
+    "description": "Serenatas a domicilio en La Ceja del Tambo para cumpleaños, bodas y homenajes familiares. Reserva a cualquier hora según disponibilidad y cotiza por WhatsApp.",
+    "hero": "Serenatas a domicilio en La Ceja del Tambo para cumpleaños, bodas y celebraciones familiares. Cuéntanos el barrio o la vereda, la fecha y la hora para cotizar.",
+    "location_placeholder": "Ej. La Ceja, San José",
+    "local_options": false
+  },
+  "el-retiro": {
+    "city": "El Retiro",
+    "description": "Mariachi para bodas y recepciones en El Retiro, Antioquia. Elige el momento de la celebración y coordinemos la entrada con tu organizador. Cotiza por WhatsApp.",
+    "hero": "Mariachi para bodas y recepciones en El Retiro, Antioquia. Elige el momento de la celebración y coordinemos la entrada con tu organizador. Cotiza por WhatsApp. Cuéntanos el barrio o la vereda, la fecha y la hora para cotizar.",
+    "location_placeholder": "Ej. El Retiro, barrio o vereda",
+    "local_options": true
+  },
+  "el-penol": {
+    "city": "El Peñol",
+    "description": "Serenatas de aniversario y cumpleaños en El Peñol, Antioquia. Coticemos según la entrada real a tu alojamiento o lugar de celebración. Cotiza por WhatsApp.",
+    "hero": "Serenatas de aniversario y cumpleaños en El Peñol, Antioquia. Coticemos según la entrada real a tu alojamiento o lugar de celebración. Cotiza por WhatsApp. Cuéntanos el barrio o la vereda, la fecha y la hora para cotizar.",
+    "location_placeholder": "Ej. El Peñol, barrio o vereda",
+    "local_options": true
+  },
+  "guatape": {
+    "city": "Guatapé",
+    "description": "Serenatas para parejas y familias en Guatapé. Coordina la sorpresa desde otra ciudad o desde tu alojamiento junto al embalse. Cotiza por WhatsApp.",
+    "hero": "Serenatas para parejas y familias en Guatapé. Coordina la sorpresa desde otra ciudad o desde tu alojamiento junto al embalse. Cotiza por WhatsApp. Cuéntanos el barrio o la vereda, la fecha y la hora para cotizar.",
+    "location_placeholder": "Ej. Guatapé, barrio o vereda",
+    "local_options": true
+  },
+  "guarne": {
+    "city": "Guarne",
+    "description": "Mariachi para cumpleaños, bodas y serenatas en casas y fincas de Guarne, Antioquia. Cotiza por WhatsApp con el barrio o la vereda, la fecha y la hora.",
+    "hero": "Mariachi para cumpleaños, bodas y serenatas en casas y fincas de Guarne, Antioquia. Cotiza por WhatsApp con el barrio o la vereda, la fecha y la hora. Cuéntanos el barrio o la vereda, la fecha y la hora para cotizar.",
+    "location_placeholder": "Ej. Guarne, barrio o vereda",
+    "local_options": true
+  },
+  "san-rafael": {
+    "city": "San Rafael",
+    "description": "Serenatas en San Rafael, Antioquia, para encuentros familiares, fines de semana de cumpleaños y sorpresas en alojamientos rurales. Cotiza por WhatsApp.",
+    "hero": "Serenatas en San Rafael, Antioquia, para encuentros familiares, fines de semana de cumpleaños y sorpresas en alojamientos rurales. Cotiza por WhatsApp. Cuéntanos el barrio o la vereda, la fecha y la hora para cotizar.",
+    "location_placeholder": "Ej. San Rafael, barrio o vereda",
+    "local_options": true
+  },
+  "cocorna": {
+    "city": "Cocorná",
+    "description": "Mariachi en Cocorná para grados, fiestas familiares y encuentros de empresa. Coordina la presentación según el recorrido de tus invitados. Cotiza por WhatsApp.",
+    "hero": "Mariachi en Cocorná para grados, fiestas familiares y encuentros de empresa. Coordina la presentación según el recorrido de tus invitados. Cotiza por WhatsApp. Cuéntanos el barrio o la vereda, la fecha y la hora para cotizar.",
+    "location_placeholder": "Ej. Cocorná, barrio o vereda",
+    "local_options": true
+  }
+}
