@@ -33,4 +33,12 @@ node scripts/verificar_interacciones.cjs
 
 Para desplegar, incluir en el commit las fuentes modificadas, los recursos compartidos y los HTML generados. GitHub Pages sigue sirviendo esos HTML directamente; no necesita ejecutar Python ni instalar dependencias. Si se añade otro municipio, revisar también el sitemap y la navegación del sitio principal.
 
+### Rendimiento y accesibilidad
+
+- La imagen de portada es un elemento `picture` de alta prioridad con variantes para móviles y escritorio. La imagen de la sección Nosotros utiliza carga diferida.
+- Se eliminó la pantalla de carga y la dependencia AOS. La hoja municipal contiene únicamente las clases de iconos Font Awesome 6.4.0 utilizadas, con sus avisos de licencia y fuentes originales.
+- El contenido principal y la cotización aparecen antes del banner de reseñas. La navegación utiliza un botón nativo, anclas con desplazamiento CSS y una altura estable.
+- Las métricas de Analytics se encolan con el consentimiento inicial denegado. La biblioteca externa se solicita tras la carga o a los 1.8 segundos, y de inmediato al iniciar una conversión o aceptar cookies. Esto evita que bloquee la ruta crítica.
+- La prueba `node scripts/verificar_interacciones.cjs` prueba la cola de Analytics y las interacciones con un DOM simulado; no envía mensajes ni datos reales.
+
 La página principal `index.html` permanece independiente en esta fase, sin modificaciones en su código ni en su funcionamiento.

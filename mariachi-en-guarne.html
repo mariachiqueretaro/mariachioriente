@@ -12,8 +12,7 @@
   <title>Mariachi en Guarne, Antioquia | Serenatas - Mariachi Querétaro</title>
 
   <!-- Google Analytics: consentimiento predeterminado antes de cargar gtag.js -->
-  <script src="assets/js/analytics.js?v=1fa337a2bb4d"></script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RZECG7MLFJ"></script>
+  <script defer src="assets/js/analytics.js?v=5a22678ed2d7"></script>
 
   <meta name="description"
     content="Mariachi para cumpleaños, bodas y serenatas en casas y fincas de Guarne, Antioquia. Cotiza por WhatsApp con el barrio o la vereda, la fecha y la hora.">
@@ -44,14 +43,14 @@
   <meta name="twitter:image"
     content="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
 
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@600;700&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
   <!-- Favicon temático -->
   <link rel="icon"
@@ -77,18 +76,22 @@
 }
 </script>
 
-  <link rel="stylesheet" href="assets/css/municipios.css?v=834a4b07b169">
+  <link rel="stylesheet" href="assets/css/municipios.css?v=98063749eadb">
+  <noscript>
+    <style>
+      .cookie-banner { display: none; }
+      @media (max-width: 1200px) {
+        nav { position: relative; height: auto; }
+        .nav-container { flex-wrap: wrap; padding-block: 12px; }
+        .nav-links { position: static; display: flex; flex-wrap: wrap; flex-direction: row; gap: 8px 14px; padding: 0; }
+        .mobile-menu { display: none; }
+        .hero { margin-top: 0; }
+      }
+    </style>
+  </noscript>
 </head>
 
 <body data-municipio="Guarne" class="has-local-options">
-  <!-- Loader -->
-  <div class="loader" id="loader">
-    <div class="loader-content">
-      <i class="fas fa-guitar" aria-label="Cargando Mariachi Querétaro"></i>
-    </div>
-    <div class="loader-text">MARIACHI QUERÉTARO</div>
-  </div>
-
   <!-- Navigation -->
   <nav id="navbar" role="navigation" aria-label="Menú principal">
     <div class="nav-container">
@@ -105,40 +108,26 @@
         <li><a href="#faq" title="Preguntas frecuentes">Preguntas</a></li>
         <li><a href="#contacto" title="Contacto">Contacto</a></li>
       </ul>
-      <div class="mobile-menu" role="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-menu" tabindex="0">
+      <button type="button" class="mobile-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-menu">
         <i class="fas fa-bars" aria-hidden="true"></i>
-      </div>
-    </div>
-  </nav>
-
-  <!-- BANNER GOOGLE REVIEWS -->
-  <div class="google-review-banner" id="googleReviewBanner">
-    <div class="google-review-content">
-      <div class="google-review-stars">
-        <i class="fas fa-star"></i>
-        <i class="fas fa-star"></i>
-        <i class="fas fa-star"></i>
-        <i class="fas fa-star"></i>
-        <i class="fas fa-star"></i>
-      </div>
-      <div class="google-review-text">
-        <h3>¿Disfrutaste nuestro servicio?</h3>
-        <p>¡Califícanos en Google y ayúdanos a crecer!</p>
-      </div>
-      <a href="https://g.page/r/CYD4XnTpJPL-EAE/review" target="_blank"
-        rel="noopener noreferrer" class="google-review-btn" title="Calificar Mariachi Querétaro en Google">
-        <i class="fab fa-google"></i>
-        <span>Dejar Reseña</span>
-      </a>
-      <button class="google-review-close" id="closeReviewBanner" aria-label="Cerrar banner">
-        <i class="fas fa-times"></i>
       </button>
     </div>
-  </div>
+  </nav>
 
   <main id="main-content">
   <!-- Hero Section -->
   <section class="hero" id="inicio">
+    <picture class="hero-media" aria-hidden="true">
+      <source media="(max-width: 768px)" sizes="100vw"
+        srcset="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=480&amp;q=72&amp;h=720&amp;crop=center 480w,
+          https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=720&amp;q=72&amp;h=1080&amp;crop=center 720w,
+          https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1080&amp;q=72&amp;h=1620&amp;crop=center 1080w">
+      <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1280&amp;q=75"
+        srcset="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=960&amp;q=75 960w,
+          https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1280&amp;q=75 1280w,
+          https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1920&amp;q=75 1920w" sizes="100vw"
+        width="1920" height="1280" alt="" fetchpriority="high" decoding="async">
+    </picture>
     <div class="floating-notes" aria-hidden="true">
       <span class="note">♪</span>
       <span class="note">♫</span>
@@ -171,7 +160,7 @@
         </a>
       </div>
 
-      <div class="social-hero-section" data-aos="fade-up" data-aos-delay="800">
+      <div class="social-hero-section">
         <p class="social-title">Síguenos en Nuestras Redes</p>
         <div class="social-buttons-hero">
           <a href="https://www.facebook.com/mariachiqueretar/" target="_blank" rel="noopener noreferrer"
@@ -202,12 +191,37 @@
       </div>
     </div>
     <div class="scroll-indicator" aria-hidden="true">
-      <i class="fas fa-chevron-down"></i>
+      <i class="fas fa-chevron-down" aria-hidden="true"></i>
     </div>
   </section>
 
+  <!-- BANNER GOOGLE REVIEWS -->
+  <div class="google-review-banner" id="googleReviewBanner">
+    <div class="google-review-content">
+      <div class="google-review-stars">
+        <i class="fas fa-star" aria-hidden="true"></i>
+        <i class="fas fa-star" aria-hidden="true"></i>
+        <i class="fas fa-star" aria-hidden="true"></i>
+        <i class="fas fa-star" aria-hidden="true"></i>
+        <i class="fas fa-star" aria-hidden="true"></i>
+      </div>
+      <div class="google-review-text">
+        <p class="google-review-title">¿Disfrutaste nuestro servicio?</p>
+        <p>¡Califícanos en Google y ayúdanos a crecer!</p>
+      </div>
+      <a href="https://g.page/r/CYD4XnTpJPL-EAE/review" target="_blank"
+        rel="noopener noreferrer" class="google-review-btn" title="Calificar Mariachi Querétaro en Google">
+        <i class="fab fa-google" aria-hidden="true"></i>
+        <span>Dejar Reseña</span>
+      </a>
+      <button class="google-review-close" id="closeReviewBanner" aria-label="Cerrar banner">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
   <!-- About Section -->
-  <section class="about papel-picado" id="nosotros" data-aos="fade-up">
+  <section class="about papel-picado" id="nosotros">
     <div class="container">
       <div class="section-header">
         <span class="section-overline">Nuestra Historia</span>
@@ -219,17 +233,22 @@
       </div>
 
       <div class="about-content">
-        <div class="about-image" data-aos="fade-right">
+        <div class="about-image">
           <img
-            src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-            alt="Imagen ilustrativa de instrumentos musicales" width="800" height="600"
-            loading="eager" fetchpriority="high">
+            src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=75"
+            srcset="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=360&amp;q=75 360w,
+          https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=640&amp;q=75 640w,
+          https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=75 800w,
+          https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1200&amp;q=75 1200w"
+            sizes="(max-width: 768px) calc(100vw - 40px), 50vw"
+            alt="Imagen ilustrativa de instrumentos musicales" width="800" height="533"
+            loading="lazy" decoding="async">
           <div class="about-badge">
             <div class="number">10+</div>
             <div class="label">Años de Tradición</div>
           </div>
         </div>
-        <div class="about-text" data-aos="fade-left">
+        <div class="about-text">
           <h3>Tu Mariachi de confianza en <span>el Oriente Antioqueño</span></h3>
           <p>
             Somos un grupo de músicos profesionales que hemos hecho del <strong>mariachi en Rionegro</strong>,
@@ -259,7 +278,7 @@
   </section>
 
   <!-- Services Section -->
-  <section class="services" id="servicios" data-aos="fade-up">
+  <section class="services" id="servicios">
     <div class="container">
       <div class="section-header">
         <span class="section-overline">Nuestros Servicios</span>
@@ -272,7 +291,7 @@
       </div>
 
       <div class="services-grid">
-        <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="service-card">
           <div class="service-icon"><i class="fas fa-birthday-cake" aria-hidden="true"></i></div>
           <div class="service-content">
             <h3>Serenatas de Cumpleaños</h3>
@@ -281,7 +300,7 @@
           </div>
         </div>
 
-        <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="service-card">
           <div class="service-icon"><i class="fas fa-heart" aria-hidden="true"></i></div>
           <div class="service-content">
             <h3>Serenatas de Amor</h3>
@@ -290,7 +309,7 @@
           </div>
         </div>
 
-        <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="service-card">
           <div class="service-icon"><i class="fas fa-home" aria-hidden="true"></i></div>
           <div class="service-content">
             <h3>Serenatas para Mamá y Papá</h3>
@@ -299,7 +318,7 @@
           </div>
         </div>
 
-        <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+        <div class="service-card">
           <div class="service-icon"><i class="fas fa-ring" aria-hidden="true"></i></div>
           <div class="service-content">
             <h3>Mariachi para Bodas</h3>
@@ -308,7 +327,7 @@
           </div>
         </div>
 
-        <div class="service-card" data-aos="fade-up" data-aos-delay="500">
+        <div class="service-card">
           <div class="service-icon"><i class="fas fa-church" aria-hidden="true"></i></div>
           <div class="service-content">
             <h3>Eventos Religiosos</h3>
@@ -317,7 +336,7 @@
           </div>
         </div>
 
-        <div class="service-card" data-aos="fade-up" data-aos-delay="600">
+        <div class="service-card">
           <div class="service-icon"><i class="fas fa-glass-cheers" aria-hidden="true"></i></div>
           <div class="service-content">
             <h3>Fiestas y Eventos Corporativos</h3>
@@ -330,7 +349,7 @@
   </section>
 
   <!-- Repertoire Section -->
-  <section class="repertoire" id="repertorio" data-aos="fade-up">
+  <section class="repertoire" id="repertorio">
     <div class="container">
       <div class="section-header">
         <span class="section-overline">Nuestro Repertorio</span>
@@ -343,7 +362,7 @@
       </div>
 
       <div class="repertoire-grid">
-        <div class="repertoire-category" data-aos="zoom-in" data-aos-delay="100">
+        <div class="repertoire-category">
           <h3><i class="fas fa-guitar" aria-hidden="true"></i> Rancheras Clásicas</h3>
           <ul>
             <li>El Rey</li>
@@ -354,7 +373,7 @@
             <li>Por tu maldito amor</li>
           </ul>
         </div>
-        <div class="repertoire-category" data-aos="zoom-in" data-aos-delay="200">
+        <div class="repertoire-category">
           <h3><i class="fas fa-heart" aria-hidden="true"></i> Boleros Románticos</h3>
           <ul>
             <li>El camino de la vida</li>
@@ -365,7 +384,7 @@
             <li>Bésame mucho</li>
           </ul>
         </div>
-        <div class="repertoire-category" data-aos="zoom-in" data-aos-delay="300">
+        <div class="repertoire-category">
           <h3><i class="fas fa-birthday-cake" aria-hidden="true"></i> Mañanitas y Cumpleaños</h3>
           <ul>
             <li>Las Mañanitas Mexicanas</li>
@@ -375,7 +394,7 @@
             <li>En tu día</li>
           </ul>
         </div>
-        <div class="repertoire-category" data-aos="zoom-in" data-aos-delay="400">
+        <div class="repertoire-category">
           <h3><i class="fas fa-home" aria-hidden="true"></i> Para Mamá y Papá</h3>
           <ul>
             <li>Es mi madre</li>
@@ -390,7 +409,7 @@
   </section>
 
   <!-- Coverage Section -->
-  <section class="coverage" id="cobertura" data-aos="fade-up">
+  <section class="coverage" id="cobertura">
     <div class="container">
       <div class="section-header">
         <span class="section-overline">Zona de Cobertura</span>
@@ -403,7 +422,7 @@
 
       <div class="coverage-map">
         <p class="coverage-intro">
-          <i class="fas fa-map-marker-alt"></i>
+          <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
           <strong>Servicio de mariachi profesional</strong> en todo el Oriente Antioqueño y municipios cercanos
         </p>
         <div class="coverage-grid">
@@ -427,7 +446,7 @@
   </section>
 
   <!-- Testimonials Section -->
-  <section class="testimonials" id="testimonios" data-aos="fade-up">
+  <section class="testimonials" id="testimonios">
     <div class="container">
       <div class="section-header">
         <span class="section-overline">Testimonios</span>
@@ -439,14 +458,14 @@
       </div>
 
       <div class="testimonials-grid">
-        <article class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+        <article class="testimonial-card">
           <p class="testimonial-text">¡Excelente experiencia! Contratamos al Mariachi Querétaro y quedamos realmente encantados. Fueron muy puntuales, algo que valoramos muchísimo, y desde el primer momento demostraron un gran profesionalismo.</p>
           <p class="testimonial-text">La voz es extraordinaria y se nota el talento y la experiencia de cada uno de los músicos. La interpretación fue hermosa, con una calidad musical que hizo que el momento fuera aún más especial.</p>
           <p class="testimonial-text">Sin duda, un mariachi totalmente recomendado para quienes buscan calidad, puntualidad y una presentación impecable. ¡Muchas gracias por hacer de nuestra celebración un momento inolvidable!</p>
           <div class="testimonial-author">
             <div class="author-avatar" aria-label="Natalia Bedoya">NB</div>
             <div class="author-info">
-              <h4>Natalia Bedoya</h4>
+              <h3>Natalia Bedoya</h3>
               <small style="color: var(--sepia); font-style: italic;">Opinión publicada en Google</small>
             </div>
           </div>
@@ -459,12 +478,12 @@
           </a>
         </article>
 
-        <article class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+        <article class="testimonial-card">
           <p class="testimonial-text">Pedimos una serenata como estudiantes de 11 para nuestras familias, fue hermoso, súper puntuales y cantan super lindo.</p>
           <div class="testimonial-author">
             <div class="author-avatar" aria-label="Isabella Bedoya Arias">IB</div>
             <div class="author-info">
-              <h4>Isabella Bedoya Arias</h4>
+              <h3>Isabella Bedoya Arias</h3>
               <small style="color: var(--sepia); font-style: italic;">Opinión publicada en Google</small>
             </div>
           </div>
@@ -477,12 +496,12 @@
           </a>
         </article>
 
-        <article class="testimonial-card" data-aos="fade-up" data-aos-delay="300">
+        <article class="testimonial-card">
           <p class="testimonial-text">Los contrate para sorprender a mi Novia en la mañana de su boda, todo fue excelente, musica muy hermosa.</p>
           <div class="testimonial-author">
             <div class="author-avatar" aria-label="Wilson Araque Ramírez">WA</div>
             <div class="author-info">
-              <h4>Wilson Araque Ramírez</h4>
+              <h3>Wilson Araque Ramírez</h3>
               <small style="color: var(--sepia); font-style: italic;">Opinión publicada en Google</small>
             </div>
           </div>
@@ -495,12 +514,12 @@
           </a>
         </article>
 
-        <article class="testimonial-card" data-aos="fade-up" data-aos-delay="400">
+        <article class="testimonial-card">
           <p class="testimonial-text">Muy buen servicio, puntuales, bien presentados y dispuestos a brindar una serenata bonita, amena y muy agradable.</p>
           <div class="testimonial-author">
             <div class="author-avatar" aria-label="Lucía Vanegas">LV</div>
             <div class="author-info">
-              <h4>Lucía Vanegas</h4>
+              <h3>Lucía Vanegas</h3>
               <small style="color: var(--sepia); font-style: italic;">Opinión publicada en Google</small>
             </div>
           </div>
@@ -585,7 +604,7 @@
   </section>
 
   <!-- Contact Section -->
-  <section class="contact" id="contacto" data-aos="fade-up">
+  <section class="contact" id="contacto">
     <div class="container">
       <div class="section-header">
         <span class="section-overline">Contáctanos</span>
@@ -598,7 +617,7 @@
       </div>
 
       <div class="contact-content">
-        <div class="contact-info" data-aos="fade-right">
+        <div class="contact-info">
           <h3>¿Listo para vivir la magia del mariachi?</h3>
           <p>
             Escríbenos y con gusto te ayudaremos a planear la mejor <strong>serenata con mariachi</strong> o
@@ -632,7 +651,7 @@
           </a>
         </div>
 
-        <div class="contact-form" data-aos="fade-left">
+        <div class="contact-form">
           <form id="contactForm" aria-label="Formulario de contacto para contratar mariachi">
             <div class="form-group">
               <label for="name">Nombre Completo</label>
@@ -686,7 +705,7 @@
   <!-- Footer -->
   <footer>
     <div class="footer-ornament" aria-hidden="true">
-      <i class="fas fa-guitar"></i>
+      <i class="fas fa-guitar" aria-hidden="true"></i>
     </div>
     <div class="social-links">
       <a href="https://www.facebook.com/mariachiqueretar/" target="_blank" rel="noopener noreferrer"
@@ -727,8 +746,7 @@
   </a>
 
   <!-- Scripts -->
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <script src="assets/js/municipios.js?v=23750e49716f"></script>
+  <script defer src="assets/js/municipios.js?v=dc4f19462c26"></script>
 </body>
 
 </html>

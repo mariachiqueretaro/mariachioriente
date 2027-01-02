@@ -1,29 +1,12 @@
-if (typeof AOS !== 'undefined') {
-  AOS.init({duration: 1000, once: true, offset: 100});
-}
-
-// Loader: se oculta al cargar, o máximo a los 2.5 s aunque algún recurso externo tarde
-const hideLoader = () => document.getElementById('loader').classList.add('hidden');
-window.addEventListener('load', () => setTimeout(hideLoader, 800));
-setTimeout(hideLoader, 2500);
-
 window.addEventListener('scroll', () => {
   const navbar = document.getElementById('navbar');
   navbar.classList.toggle('scrolled', window.scrollY > 50);
-});
+}, {passive: true});
 
+// Native fragment navigation works with CSS scroll-padding and updates the URL.
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function (e) {
-    const href = this.getAttribute('href');
-    if (href === '#') return;
-    e.preventDefault();
-    closeMobileMenu();
-    const target = document.querySelector(href);
-    if (target) {
-      const offset = 80;
-      const top = target.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({top, behavior: 'smooth'});
-    }
+  anchor.addEventListener('click', function () {
+    if (this.getAttribute('href') !== '#') closeMobileMenu();
   });
 });
 
@@ -65,6 +48,7 @@ document.getElementById('contactForm').addEventListener('submit', function (e) {
       'event_label': 'formulario_mariachi',
       'value': 1
     });
+    if (typeof loadGoogleAnalytics === 'function') loadGoogleAnalytics();
   }
 
   window.open('https://wa.me/573012710046?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
@@ -88,9 +72,6 @@ document.addEventListener('keydown', function (event) {
   if (event.key === 'Escape') {
     closeMobileMenu();
   }
-});
-mobileMenu.addEventListener('keydown', function (e) {
-  if (e.key === 'Enter' || e.key === ' ') {e.preventDefault(); this.click();}
 });
 
 // Cerrar banner de Google Reviews
@@ -136,6 +117,7 @@ if (savedConsent) {
 document.getElementById('acceptCookies').addEventListener('click', function () {
   saveConsent('granted');
   updateAnalyticsConsent('granted');
+  if (typeof loadGoogleAnalytics === 'function') loadGoogleAnalytics();
   cookieBanner.classList.add('hidden');
 });
 

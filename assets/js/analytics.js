@@ -13,6 +13,20 @@ gtag('config', 'G-RZECG7MLFJ', {
   'page_title': document.title
 });
 
+// Do not compete with critical first-paint resources. Preserve the event queue
+// and all consent defaults; request the tag immediately for a conversion.
+let googleAnalyticsLoaded = false;
+function loadGoogleAnalytics() {
+  if (googleAnalyticsLoaded) return;
+  googleAnalyticsLoaded = true;
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-RZECG7MLFJ';
+  document.head.appendChild(tag);
+}
+window.addEventListener('load', loadGoogleAnalytics, {once: true});
+setTimeout(loadGoogleAnalytics, 1800);
+
 // 🔹 Track de clics en WhatsApp (CONVERSIÓN IMPORTANTE)
 document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('a[href*="wa.me/573012710046"]').forEach(function (link) {
@@ -22,6 +36,7 @@ document.addEventListener('DOMContentLoaded', function () {
         'event_label': 'solicitud_mariachi',
         'value': 1
       });
+      loadGoogleAnalytics();
     });
   });
 });

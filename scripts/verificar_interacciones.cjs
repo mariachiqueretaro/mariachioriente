@@ -26,14 +26,15 @@ class Element {
   getBoundingClientRect() {return {top: 500};}
 }
 for (const [slug,info] of Object.entries(data)) {
-  const ids = Object.fromEntries(['loader','navbar','date','contactForm','closeReviewBanner','googleReviewBanner','cookieBanner','acceptCookies','rejectCookies'].map(x=>[x,new Element()]));
+  const ids = Object.fromEntries(['navbar','date','contactForm','closeReviewBanner','googleReviewBanner','cookieBanner','acceptCookies','rejectCookies'].map(x=>[x,new Element()]));
   const nav = new Element(), menu = new Element(), anchor = new Element(), target = new Element(), wa = new Element();
   anchor.attrs.href='#repertorio';
   const docEvents = new Element(), winEvents = new Element();
-  const sent=[], alerts=[], timers=[], storage={};
+  const sent=[], alerts=[], timers=[], tags=[], storage={};
   const title = 'Mariachi en '+info.city+', Antioquia | Serenatas - Mariachi Querétaro';
   const document = {
     title, body: {dataset:{municipio:info.city}},
+    head: {appendChild: x=>tags.push(x)}, createElement: name=>({tagName:name}),
     getElementById: x=>ids[x],
     querySelector: x=>({'.nav-links':nav,'.mobile-menu':menu,'#repertorio':target}[x]),
     querySelectorAll: x=>x.includes('wa.me')?[wa]:[anchor],
@@ -54,11 +55,14 @@ for (const [slug,info] of Object.entries(data)) {
   docEvents.fire('DOMContentLoaded');
   assert.equal(context.dataLayer[0][2].analytics_storage,'denied');
   assert.equal(context.dataLayer[2][2].page_title,title);
-  timers.forEach(fn=>fn());assert(ids.loader.classes.has('hidden'));
+  assert.equal(tags.length,0);
+  timers.forEach(fn=>fn());
+  assert.equal(tags.length,1);assert(tags[0].src.includes('G-RZECG7MLFJ'));
+  winEvents.fire('load');assert.equal(tags.length,1);
   context.scrollY=80;winEvents.fire('scroll');assert(ids.navbar.classes.has('scrolled'));
   menu.click();assert(nav.classes.has('active'));assert.equal(menu.attrs['aria-expanded'],'true');
   anchor.click();assert(!nav.classes.has('active'));assert.equal(menu.attrs['aria-expanded'],'false');
-  menu.fire('keydown',{key:'Enter'});assert(nav.classes.has('active'));docEvents.fire('keydown',{key:'Escape'});assert(!nav.classes.has('active'));
+  menu.click();assert(nav.classes.has('active'));docEvents.fire('keydown',{key:'Escape'});assert(!nav.classes.has('active'));
   ids.closeReviewBanner.click();assert(ids.googleReviewBanner.classes.has('hidden'));
   ids.rejectCookies.click();assert.equal(storage.analyticsConsent,'denied');assert(ids.cookieBanner.classes.has('hidden'));
   ids.acceptCookies.click();assert.equal(storage.analyticsConsent,'granted');
@@ -74,6 +78,6 @@ for (const [slug,info] of Object.entries(data)) {
   const url=new URL(sent[0][0]);assert.equal(url.hostname,'wa.me');assert.equal(url.pathname,'/573012710046');
   assert(url.searchParams.get('text').includes('Solicitud de Mariachi - '+info.city));
   assert(context.dataLayer.some(x=>x[1]==='whatsapp_click'&&x[2].event_label==='formulario_mariachi'));
-  assert(form.resetDone);
+  assert(form.resetDone);assert.equal(tags.length,1);
   console.log('PASS',slug);
 }
