@@ -3,21 +3,22 @@
  * License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License)
  * Copyright 2023 Fonticons, Inc.
  */
-/* Subconjunto: solo las clases de iconos presentes en las páginas municipales. */
-@font-face {
-  font-family: 'Font Awesome 6 Free';
-  font-style: normal;
-  font-weight: 900;
-  font-display: block;
-  src: url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-solid-900.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Font Awesome 6 Brands';
-  font-style: normal;
-  font-weight: 400;
-  font-display: block;
-  src: url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-brands-400.woff2') format('woff2');
-}
+/* Fuentes WOFF2 locales, subconjuntos latinos y de iconos.
+   Origen y licencias: ../fonts/README.md. */
+@font-face { font-family: 'MQ Titulos'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/titles-400-256a00a194.woff2') format('woff2'); }
+@font-face { font-family: 'MQ Titulos'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/titles-700-f524b4fde8.woff2') format('woff2'); }
+@font-face { font-family: 'MQ Titulos'; font-style: normal; font-weight: 900; font-display: swap; src: url('../fonts/titles-900-371436fc53.woff2') format('woff2'); }
+@font-face { font-family: 'MQ Texto'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/text-400-63c4d37de9.woff2') format('woff2'); }
+@font-face { font-family: 'MQ Texto'; font-style: normal; font-weight: 500; font-display: swap; src: url('../fonts/text-500-a8c7d864a1.woff2') format('woff2'); }
+@font-face { font-family: 'MQ Texto'; font-style: normal; font-weight: 600; font-display: swap; src: url('../fonts/text-600-1e80b5bd33.woff2') format('woff2'); }
+@font-face { font-family: 'MQ Texto'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/text-700-9bb60b8ff3.woff2') format('woff2'); }
+@font-face { font-family: 'MQ Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/serif-400-b8278f8d82.woff2') format('woff2'); }
+@font-face { font-family: 'MQ Serif'; font-style: normal; font-weight: 500; font-display: swap; src: url('../fonts/serif-500-35b6045a6a.woff2') format('woff2'); }
+@font-face { font-family: 'MQ Serif'; font-style: normal; font-weight: 600; font-display: swap; src: url('../fonts/serif-600-b38a2bd2af.woff2') format('woff2'); }
+@font-face { font-family: 'MQ Serif'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/serif-700-f8f9a02957.woff2') format('woff2'); }
+@font-face { font-family: 'MQ Caligrafia'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/script-700-c4da055580.woff2') format('woff2'); }
+@font-face { font-family: 'MQ Iconos'; font-style: normal; font-weight: 900; font-display: block; src: url('../fonts/icons-900-99adf7bf8d.woff2') format('woff2'); }
+@font-face { font-family: 'MQ Marcas'; font-style: normal; font-weight: 400; font-display: block; src: url('../fonts/brands-400-cc1ba99dca.woff2') format('woff2'); }
 .fas, .fab {
   display: inline-block;
   width: 1.25em;
@@ -28,8 +29,8 @@
   text-rendering: auto;
   -webkit-font-smoothing: antialiased;
 }
-.fas { font-family: 'Font Awesome 6 Free'; font-weight: 900; }
-.fab { font-family: 'Font Awesome 6 Brands'; font-weight: 400; }
+.fas { font-family: 'MQ Iconos'; font-weight: 900; }
+.fab { font-family: 'MQ Marcas'; font-weight: 400; }
 .fa-award::before { content: "\f559"; }
 .fa-bars::before { content: "\f0c9"; }
 .fa-birthday-cake::before { content: "\f1fd"; }
@@ -74,7 +75,7 @@
   --verde-charro: #0A5C36;
   --crema: #FAF3E0;
   --crema-oscuro: #F0E5C9;
-  --sepia: #8B6F47;
+  --sepia: #735832;
   --vino: #4A0E1F;
 
   --gradient-mexican: linear-gradient(135deg, #A8102A 0%, #4A0E1F 100%);
@@ -94,7 +95,7 @@ html {
 }
 
 body {
-  font-family: 'Poppins', sans-serif;
+  font-family: 'MQ Texto', sans-serif;
   color: var(--negro-charro);
   overflow-x: hidden;
   background: var(--crema);
@@ -103,7 +104,7 @@ body {
 h1,
 h2,
 h3 {
-  font-family: 'Cinzel Decorative', 'Cormorant Garamond', serif;
+  font-family: 'MQ Titulos', 'MQ Serif', serif;
   letter-spacing: 0.5px;
 }
 
@@ -166,7 +167,7 @@ nav.scrolled {
 }
 
 .logo {
-  font-family: 'Cinzel Decorative', serif;
+  font-family: 'MQ Titulos', serif;
   font-size: 1.4em;
   font-weight: 900;
   color: var(--oro-viejo);
@@ -347,7 +348,7 @@ nav.scrolled {
 }
 
 .hero-content .subtitle {
-  font-family: 'Dancing Script', cursive;
+  font-family: 'MQ Caligrafia', cursive;
   font-size: 2.2em;
   margin-bottom: 25px;
   color: var(--crema);
@@ -523,7 +524,7 @@ nav.scrolled {
 
 .social-title {
   color: var(--oro-viejo);
-  font-family: 'Cinzel Decorative', serif;
+  font-family: 'MQ Titulos', serif;
   font-size: 1.1em;
   font-weight: 700;
   margin-bottom: 20px;
@@ -633,7 +634,7 @@ section {
 
 .section-overline {
   display: inline-block;
-  font-family: 'Dancing Script', cursive;
+  font-family: 'MQ Caligrafia', cursive;
   color: var(--carmesi);
   font-size: 1.5em;
   margin-bottom: 10px;
@@ -652,6 +653,16 @@ section {
 .section-title .accent {
   color: var(--carmesi);
   font-style: italic;
+}
+
+.services .section-title .accent,
+.repertoire .section-title .accent,
+.contact .section-title .accent {
+  color: var(--oro-suave);
+}
+
+.repertoire .section-subtitle {
+  color: var(--crema-oscuro);
 }
 
 .section-divider {
@@ -683,7 +694,7 @@ section {
   max-width: 700px;
   margin: 0 auto;
   line-height: 1.7;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'MQ Serif', serif;
   font-weight: 500;
 }
 
@@ -775,7 +786,7 @@ section {
 }
 
 .about-badge .number {
-  font-family: 'Cinzel Decorative', serif;
+  font-family: 'MQ Titulos', serif;
   font-size: 2.5em;
   font-weight: 900;
   line-height: 1;
@@ -808,13 +819,13 @@ section {
   line-height: 1.8;
   margin-bottom: 20px;
   color: #4a3828;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'MQ Serif', serif;
   font-weight: 500;
 }
 
 .about-text p strong {
   color: var(--carmesi);
-  font-family: 'Poppins', sans-serif;
+  font-family: 'MQ Texto', sans-serif;
   font-weight: 600;
 }
 
@@ -967,13 +978,13 @@ section {
   color: var(--crema-oscuro);
   line-height: 1.7;
   font-size: 0.95em;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'MQ Serif', serif;
   font-weight: 500;
 }
 
 .service-content p strong {
   color: white;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'MQ Texto', sans-serif;
 }
 
 /* ============================================
@@ -1049,7 +1060,7 @@ section {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-family: 'Cinzel Decorative', serif;
+  font-family: 'MQ Titulos', serif;
 }
 
 .repertoire-category ul {
@@ -1064,7 +1075,7 @@ section {
   gap: 12px;
   font-size: 0.95em;
   color: var(--crema-oscuro);
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'MQ Serif', serif;
   font-weight: 500;
 }
 
@@ -1083,6 +1094,7 @@ section {
    ============================================ */
 .coverage {
   background: var(--crema);
+  color: var(--negro-charro);
   position: relative;
 }
 
@@ -1114,7 +1126,7 @@ section {
   font-size: 1.2em;
   margin-bottom: 35px;
   color: var(--negro-charro);
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'MQ Serif', serif;
   font-weight: 600;
 }
 
@@ -1181,7 +1193,7 @@ section {
 
 .testimonial-card::before {
   content: '"';
-  font-family: 'Cinzel Decorative', serif;
+  font-family: 'MQ Titulos', serif;
   font-size: 8em;
   color: var(--carmesi);
   opacity: 0.1;
@@ -1202,7 +1214,7 @@ section {
   margin-bottom: 25px;
   line-height: 1.8;
   color: #4a3828;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'MQ Serif', serif;
   font-weight: 500;
   font-size: 1.05em;
   position: relative;
@@ -1229,14 +1241,14 @@ section {
   font-weight: 900;
   font-size: 1.3em;
   border: 3px solid var(--oro-viejo);
-  font-family: 'Cinzel Decorative', serif;
+  font-family: 'MQ Titulos', serif;
 }
 
 .author-info h3 {
   color: var(--negro-charro);
   margin-bottom: 5px;
   font-size: 1.05em;
-  font-family: 'Cinzel Decorative', serif;
+  font-family: 'MQ Titulos', serif;
 }
 
 
@@ -1320,7 +1332,7 @@ section {
   margin-bottom: 30px;
   line-height: 1.8;
   color: var(--crema-oscuro);
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'MQ Serif', serif;
   font-weight: 500;
   font-size: 1.05em;
 }
@@ -1356,7 +1368,7 @@ section {
   color: var(--crema);
   display: block;
   margin-bottom: 3px;
-  font-family: 'Cinzel Decorative', serif;
+  font-family: 'MQ Titulos', serif;
   font-size: 0.95em;
 }
 
@@ -1386,7 +1398,7 @@ section {
   font-size: 0.9em;
   text-transform: uppercase;
   letter-spacing: 1px;
-  font-family: 'Cinzel Decorative', serif;
+  font-family: 'MQ Titulos', serif;
 }
 
 .form-group input,
@@ -1396,7 +1408,7 @@ section {
   padding: 12px 15px;
   border: 2px solid var(--crema-oscuro);
   border-radius: 8px;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'MQ Texto', sans-serif;
   transition: all 0.3s;
   font-size: 0.95em;
   background: white;
@@ -1413,7 +1425,7 @@ section {
 .form-group textarea {
   resize: vertical;
   min-height: 110px;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'MQ Serif', serif;
   font-weight: 500;
 }
 
@@ -1520,13 +1532,13 @@ footer::before {
 footer p {
   color: var(--crema-oscuro);
   margin-top: 15px;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'MQ Serif', serif;
   font-weight: 500;
 }
 
 footer strong {
   color: var(--oro-viejo);
-  font-family: 'Poppins', sans-serif;
+  font-family: 'MQ Texto', sans-serif;
   display: block;
   margin-top: 10px;
 }
@@ -1654,14 +1666,14 @@ footer i.fa-heart {
   color: var(--oro-viejo);
   margin-bottom: 3px;
   font-weight: 700;
-  font-family: 'Cinzel Decorative', serif;
+  font-family: 'MQ Titulos', serif;
 }
 
 .google-review-text p {
   font-size: 0.95em;
   color: var(--crema-oscuro);
   margin: 0;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'MQ Serif', serif;
 }
 
 .google-review-btn {
@@ -1742,7 +1754,7 @@ footer i.fa-heart {
   margin-top: 12px;
   line-height: 1.7;
   color: #4a3828;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'MQ Serif', serif;
   font-weight: 500;
   font-size: 1.15em;
 }

@@ -35,6 +35,17 @@ def coverage_links(data, current):
     return "\n".join(lines)
 
 
+def font_asset(prefix):
+    files = list((ROOT / "assets/fonts").glob(prefix + "-*.woff2"))
+    if len(files) != 1:
+        raise ValueError(f"Se esperaba una fuente versionada: {prefix}")
+    path = files[0]
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()[:10]
+    if path.name != f"{prefix}-{digest}.woff2":
+        raise ValueError(f"Nombre de fuente desactualizado: {path.name}")
+    return path.name
+
+
 def render_pages():
     template = (SOURCE / "plantilla.html").read_text(encoding="utf-8")
     data = json.loads((SOURCE / "datos.json").read_text(encoding="utf-8"))
@@ -42,6 +53,17 @@ def render_pages():
         key: hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:12]
         for key, path in ASSETS.items()
     }
+    versions.update({
+        "TITLE_FONT": font_asset("titles-900"),
+        "TEXT_FONT": font_asset("text-400"),
+    })
+    # Comprobar que todas las fuentes referidas en la hoja existen y coinciden
+    # con su hash; evita publicar referencias rotas al actualizar tipografías.
+    css = (ROOT / ASSETS["CSS_VERSION"]).read_text(encoding="utf-8")
+    for name in re.findall(r"\.\./fonts/([^'\"]+\.woff2)", css):
+        prefix, _ = name[:-6].rsplit("-", 1)
+        if font_asset(prefix) != name:
+            raise ValueError(f"Referencia de fuente desactualizada: {name}")
     for slug, info in data.items():
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
             raise ValueError(f"Slug inválido: {slug}")

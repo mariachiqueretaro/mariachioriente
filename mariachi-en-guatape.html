@@ -44,13 +44,8 @@
     content="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
 
   <link rel="preconnect" href="https://images.unsplash.com">
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@600;700&display=swap"
-    rel="stylesheet">
-
+  <link rel="preload" as="font" href="assets/fonts/titles-900-371436fc53.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/fonts/text-400-63c4d37de9.woff2" type="font/woff2" crossorigin>
 
   <!-- Favicon temático -->
   <link rel="icon"
@@ -76,7 +71,7 @@
 }
 </script>
 
-  <link rel="stylesheet" href="assets/css/municipios.css?v=98063749eadb">
+  <link rel="stylesheet" href="assets/css/municipios.css?v=985b5d683bd5">
   <noscript>
     <style>
       .cookie-banner { display: none; }
@@ -118,14 +113,17 @@
   <!-- Hero Section -->
   <section class="hero" id="inicio">
     <picture class="hero-media" aria-hidden="true">
+      <source media="(max-width: 480px)" sizes="100vw"
+        srcset="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=480&amp;q=58&amp;h=720&amp;crop=center 480w,
+          https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=720&amp;q=58&amp;h=1080&amp;crop=center 720w,
+          https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=900&amp;q=58&amp;h=1350&amp;crop=center 900w">
       <source media="(max-width: 768px)" sizes="100vw"
-        srcset="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=480&amp;q=72&amp;h=720&amp;crop=center 480w,
-          https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=720&amp;q=72&amp;h=1080&amp;crop=center 720w,
-          https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1080&amp;q=72&amp;h=1620&amp;crop=center 1080w">
-      <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1280&amp;q=75"
-        srcset="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=960&amp;q=75 960w,
-          https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1280&amp;q=75 1280w,
-          https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1920&amp;q=75 1920w" sizes="100vw"
+        srcset="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=720&amp;q=58&amp;h=1080&amp;crop=center 720w,
+          https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1080&amp;q=58&amp;h=1620&amp;crop=center 1080w">
+      <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1280&amp;q=68"
+        srcset="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=960&amp;q=68 960w,
+          https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1280&amp;q=68 1280w,
+          https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1920&amp;q=68 1920w" sizes="100vw"
         width="1920" height="1280" alt="" fetchpriority="high" decoding="async">
     </picture>
     <div class="floating-notes" aria-hidden="true">
@@ -235,11 +233,12 @@
       <div class="about-content">
         <div class="about-image">
           <img
-            src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=75"
-            srcset="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=360&amp;q=75 360w,
-          https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=640&amp;q=75 640w,
-          https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=75 800w,
-          https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1200&amp;q=75 1200w"
+            src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=65"
+            srcset="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=360&amp;q=65 360w,
+          https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=640&amp;q=65 640w,
+          https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=720&amp;q=65 720w,
+          https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=65 800w,
+          https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1200&amp;q=65 1200w"
             sizes="(max-width: 768px) calc(100vw - 40px), 50vw"
             alt="Imagen ilustrativa de instrumentos musicales" width="800" height="533"
             loading="lazy" decoding="async">
@@ -472,7 +471,7 @@
           <a class="google-review-source"
             href="https://share.google/uH6lyTS5wtEyc2JtP"
             target="_blank" rel="noopener noreferrer"
-            aria-label="Leer esta reseña original en Google">
+            aria-label="Ver opinión original en Google de Natalia Bedoya">
             <i class="fab fa-google" aria-hidden="true"></i>
             Ver opinión original en Google
           </a>
@@ -490,7 +489,7 @@
           <a class="google-review-source"
             href="https://share.google/8EwvlKP4hdyJqkuuM"
             target="_blank" rel="noopener noreferrer"
-            aria-label="Leer esta reseña original en Google">
+            aria-label="Ver opinión original en Google de Isabella Bedoya Arias">
             <i class="fab fa-google" aria-hidden="true"></i>
             Ver opinión original en Google
           </a>
@@ -508,7 +507,7 @@
           <a class="google-review-source"
             href="https://share.google/EIgWDsMW5ABLLZFpi"
             target="_blank" rel="noopener noreferrer"
-            aria-label="Leer esta reseña original en Google">
+            aria-label="Ver opinión original en Google de Wilson Araque Ramírez">
             <i class="fab fa-google" aria-hidden="true"></i>
             Ver opinión original en Google
           </a>
@@ -526,7 +525,7 @@
           <a class="google-review-source"
             href="https://share.google/kjgOCTW9OEbd6d0vN"
             target="_blank" rel="noopener noreferrer"
-            aria-label="Leer esta reseña original en Google">
+            aria-label="Ver opinión original en Google de Lucía Vanegas">
             <i class="fab fa-google" aria-hidden="true"></i>
             Ver opinión original en Google
           </a>
