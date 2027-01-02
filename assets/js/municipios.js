@@ -126,3 +126,47 @@ document.getElementById('rejectCookies').addEventListener('click', function () {
   updateAnalyticsConsent('denied');
   cookieBanner.classList.add('hidden');
 });
+
+
+// Efectos progresivos: contenido visible por defecto, sin dependencias ni bloqueo de carga.
+// Las entradas ocurren una sola vez; si la API no existe, la página queda estática.
+function initMotion() {
+  if (!('IntersectionObserver' in window) || !window.matchMedia ||
+      !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+
+  const effects = [
+    ['.about .section-header, .services .section-header, .repertoire .section-header, .coverage .section-header, .testimonials .section-header, .contact .section-header', 'mq-reveal-up'],
+    ['.service-card, .testimonial-card', 'mq-reveal-up'],
+    ['.about-image, .contact-info', 'mq-reveal-right'],
+    ['.about-text, .contact-form', 'mq-reveal-left'],
+    ['.repertoire-category', 'mq-reveal-zoom']
+  ];
+  const elements = new Map();
+  const revealObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add(elements.get(entry.target));
+      revealObserver.unobserve(entry.target);
+    }
+  }, {threshold: 0.01});
+
+  for (const [selector, effect] of effects) {
+    for (const element of document.querySelectorAll(selector)) {
+      // No volver a ocultar elementos que ya se ven al cargar o al abrir un ancla.
+      if (element.getBoundingClientRect().top < window.innerHeight) continue;
+      elements.set(element, effect);
+      revealObserver.observe(element);
+    }
+  }
+
+  const hero = document.querySelector('.hero');
+  if (hero) {
+    const heroObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        hero.classList.toggle('mq-motion-paused', !entry.isIntersecting);
+      }
+    });
+    heroObserver.observe(hero);
+  }
+}
+initMotion();

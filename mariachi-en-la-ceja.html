@@ -71,7 +71,7 @@
 }
 </script>
 
-  <link rel="stylesheet" href="assets/css/municipios.css?v=985b5d683bd5">
+  <link rel="stylesheet" href="assets/css/municipios.css?v=9143314bc05e">
   <noscript>
     <style>
       .cookie-banner { display: none; }
@@ -80,7 +80,7 @@
         .nav-container { flex-wrap: wrap; padding-block: 12px; }
         .nav-links { position: static; display: flex; flex-wrap: wrap; flex-direction: row; gap: 8px 14px; padding: 0; }
         .mobile-menu { display: none; }
-        .hero { margin-top: 0; }
+        .hero, .google-review-banner { margin-top: 0; }
       }
     </style>
   </noscript>
@@ -108,6 +108,31 @@
       </button>
     </div>
   </nav>
+
+  <!-- BANNER GOOGLE REVIEWS -->
+  <div class="google-review-banner" id="googleReviewBanner">
+    <div class="google-review-content">
+      <div class="google-review-stars">
+        <i class="fas fa-star" aria-hidden="true"></i>
+        <i class="fas fa-star" aria-hidden="true"></i>
+        <i class="fas fa-star" aria-hidden="true"></i>
+        <i class="fas fa-star" aria-hidden="true"></i>
+        <i class="fas fa-star" aria-hidden="true"></i>
+      </div>
+      <div class="google-review-text">
+        <p class="google-review-title">¿Disfrutaste nuestro servicio?</p>
+        <p>¡Califícanos en Google y ayúdanos a crecer!</p>
+      </div>
+      <a href="https://g.page/r/CYD4XnTpJPL-EAE/review" target="_blank"
+        rel="noopener noreferrer" class="google-review-btn" title="Calificar Mariachi Querétaro en Google">
+        <i class="fab fa-google" aria-hidden="true"></i>
+        <span>Dejar Reseña</span>
+      </a>
+      <button class="google-review-close" id="closeReviewBanner" aria-label="Cerrar banner">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
 
   <main id="main-content">
   <!-- Hero Section -->
@@ -192,31 +217,6 @@
       <i class="fas fa-chevron-down" aria-hidden="true"></i>
     </div>
   </section>
-
-  <!-- BANNER GOOGLE REVIEWS -->
-  <div class="google-review-banner" id="googleReviewBanner">
-    <div class="google-review-content">
-      <div class="google-review-stars">
-        <i class="fas fa-star" aria-hidden="true"></i>
-        <i class="fas fa-star" aria-hidden="true"></i>
-        <i class="fas fa-star" aria-hidden="true"></i>
-        <i class="fas fa-star" aria-hidden="true"></i>
-        <i class="fas fa-star" aria-hidden="true"></i>
-      </div>
-      <div class="google-review-text">
-        <p class="google-review-title">¿Disfrutaste nuestro servicio?</p>
-        <p>¡Califícanos en Google y ayúdanos a crecer!</p>
-      </div>
-      <a href="https://g.page/r/CYD4XnTpJPL-EAE/review" target="_blank"
-        rel="noopener noreferrer" class="google-review-btn" title="Calificar Mariachi Querétaro en Google">
-        <i class="fab fa-google" aria-hidden="true"></i>
-        <span>Dejar Reseña</span>
-      </a>
-      <button class="google-review-close" id="closeReviewBanner" aria-label="Cerrar banner">
-        <i class="fas fa-times" aria-hidden="true"></i>
-      </button>
-    </div>
-  </div>
 
   <!-- About Section -->
   <section class="about papel-picado" id="nosotros">
@@ -719,7 +719,7 @@
   </a>
 
   <!-- Scripts -->
-  <script defer src="assets/js/municipios.js?v=dc4f19462c26"></script>
+  <script defer src="assets/js/municipios.js?v=cc898ca9be18"></script>
 </body>
 
 </html>

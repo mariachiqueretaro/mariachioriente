@@ -23,7 +23,7 @@ class Element {
   setAttribute(k,v) { this.attrs[k]=v; }
   getAttribute(k) { return this.attrs[k]; }
   click() {this.fire('click');}
-  getBoundingClientRect() {return {top: 500};}
+  getBoundingClientRect() {return {top: this.top ?? 500};}
 }
 const cases = [
   ['index', {city:'Oriente Antioqueño', title:'Mariachi en Rionegro | Serenatas y Eventos - Mariachi Querétaro'}],
@@ -32,6 +32,12 @@ const cases = [
 for (const [slug,info] of cases) {
   const ids = Object.fromEntries(['navbar','date','contactForm','closeReviewBanner','googleReviewBanner','cookieBanner','acceptCookies','rejectCookies'].map(x=>[x,new Element()]));
   const nav = new Element(), menu = new Element(), anchor = new Element(), target = new Element(), wa = new Element();
+  const hero = new Element(), section = new Element(), card = new Element(), image = new Element(),
+    text = new Element(), repertoire = new Element(), visible = new Element();
+  for (const el of [section, card, image, text, repertoire]) el.top = 1000;
+  const motionTargets = {'.about .section-header': [section, visible], '.service-card': [card],
+    '.about-image': [image], '.about-text': [text], '.repertoire-category': [repertoire]};
+  const observers = [];
   anchor.attrs.href='#repertorio';
   const docEvents = new Element(), winEvents = new Element();
   const sent=[], alerts=[], timers=[], tags=[], storage={};
@@ -40,8 +46,9 @@ for (const [slug,info] of cases) {
     title, body: {dataset:{municipio:info.city}},
     head: {appendChild: x=>tags.push(x)}, createElement: name=>({tagName:name}),
     getElementById: x=>ids[x],
-    querySelector: x=>({'.nav-links':nav,'.mobile-menu':menu,'#repertorio':target}[x]),
-    querySelectorAll: x=>x.includes('wa.me')?[wa]:[anchor],
+    querySelector: x=>({'.nav-links':nav,'.mobile-menu':menu,'#repertorio':target,'.hero':hero}[x]),
+    querySelectorAll: x=>x.includes('wa.me') ? [wa] : x.startsWith('a[') ? [anchor] :
+      motionTargets[x.split(',')[0]] ?? [],
     addEventListener: docEvents.addEventListener.bind(docEvents)
   };
   const context = {
@@ -52,10 +59,33 @@ for (const [slug,info] of cases) {
     addEventListener: winEvents.addEventListener.bind(winEvents),
     setTimeout: fn=>timers.push(fn), encodeURIComponent,
   };
+  // Simular la API en los municipios; la portada comprueba el fallback sin IntersectionObserver.
+  if (slug !== 'index') Object.assign(context, {
+    innerHeight:600, matchMedia:()=>({matches:slug!=='cocorna'}),
+    IntersectionObserver: class {
+      constructor(callback){this.callback=callback;this.targets=new Set();observers.push(this);}
+      observe(el){this.targets.add(el);}
+      unobserve(el){this.targets.delete(el);}
+    }
+  });
   context.window=context;
   vm.createContext(context);
   vm.runInContext(analytics,context);
   vm.runInContext(page,context);
+  if (slug !== 'index' && slug !== 'cocorna') {
+    assert.equal(observers.length,2);
+    const [reveal,decorations]=observers;
+    assert.equal(reveal.targets.size,5); assert(!reveal.targets.has(visible));
+    assert(!card.classes.has('mq-reveal-up'));
+    reveal.callback([{target:card,isIntersecting:false}]); assert(!card.classes.has('mq-reveal-up'));
+    reveal.callback([{target:card,isIntersecting:true}]); assert(card.classes.has('mq-reveal-up'));
+    assert(!reveal.targets.has(card));
+    reveal.callback([{target:image,isIntersecting:true},{target:text,isIntersecting:true},{target:repertoire,isIntersecting:true}]);
+    assert(image.classes.has('mq-reveal-right'));assert(text.classes.has('mq-reveal-left'));assert(repertoire.classes.has('mq-reveal-zoom'));
+    assert(decorations.targets.has(hero));
+    decorations.callback([{target:hero,isIntersecting:false}]);assert(hero.classes.has('mq-motion-paused'));
+    decorations.callback([{target:hero,isIntersecting:true}]);assert(!hero.classes.has('mq-motion-paused'));
+  } else assert.equal(observers.length,0);
   docEvents.fire('DOMContentLoaded');
   assert.equal(context.dataLayer[0][2].analytics_storage,'denied');
   assert.equal(context.dataLayer[2][2].page_title,title);
