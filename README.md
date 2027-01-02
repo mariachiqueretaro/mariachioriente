@@ -1,4 +1,4 @@
-# Mariachi Querétaro del Oriente Antioqueño
+# Mariachi Querétaro Oriente Antioqueño
 
 Sitio estático publicado en [GitHub Pages](https://mariachiqueretaro.github.io/mariachioriente/).
 
