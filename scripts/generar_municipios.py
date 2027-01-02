@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera el HTML estático de los municipios (Python 3, sin dependencias)."""
+"""Genera el HTML de los municipios y sincroniza los recursos de portada (Python 3, sin dependencias)."""
 import argparse
 import hashlib
 import html
@@ -46,9 +46,7 @@ def font_asset(prefix):
     return path.name
 
 
-def render_pages():
-    template = (SOURCE / "plantilla.html").read_text(encoding="utf-8")
-    data = json.loads((SOURCE / "datos.json").read_text(encoding="utf-8"))
+def asset_versions():
     versions = {
         key: hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:12]
         for key, path in ASSETS.items()
@@ -64,6 +62,32 @@ def render_pages():
         prefix, _ = name[:-6].rsplit("-", 1)
         if font_asset(prefix) != name:
             raise ValueError(f"Referencia de fuente desactualizada: {name}")
+    return versions
+
+
+def render_home(versions):
+    """Actualiza solo referencias a recursos; index.html mantiene su contenido propio."""
+    path = ROOT / "index.html"
+    content = path.read_text(encoding="utf-8")
+    pairs = [
+        (re.escape(asset) + r"\?v=[0-9a-f]{12}", asset + "?v=" + versions[key])
+        for key, asset in ASSETS.items()
+    ]
+    pairs.extend(
+        (r"assets/fonts/" + prefix + r"-[0-9a-f]{10}\.woff2", "assets/fonts/" + versions[key])
+        for key, prefix in [("TITLE_FONT", "titles-900"), ("TEXT_FONT", "text-400")]
+    )
+    for pattern, replacement in pairs:
+        content, count = re.subn(pattern, replacement, content)
+        if count != 1:
+            raise ValueError(f"Referencia de portada ausente o duplicada: {replacement}")
+    return path, content
+
+
+def render_pages(versions=None):
+    template = (SOURCE / "plantilla.html").read_text(encoding="utf-8")
+    data = json.loads((SOURCE / "datos.json").read_text(encoding="utf-8"))
+    versions = asset_versions() if versions is None else versions
     for slug, info in data.items():
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
             raise ValueError(f"Slug inválido: {slug}")
@@ -94,7 +118,9 @@ def main():
     parser.add_argument("--check", action="store_true", help="Verifica que los HTML publicados no estén desactualizados.")
     args = parser.parse_args()
     outdated = []
-    pages = list(render_pages())
+    versions = asset_versions()
+    pages = list(render_pages(versions))
+    pages.append(render_home(versions))
     for path, content in pages:
         if args.check:
             if not path.exists() or path.read_bytes() != content.encode("utf-8"):
@@ -103,7 +129,7 @@ def main():
             path.write_bytes(content.encode("utf-8"))
     if outdated:
         parser.exit(1, "Regenerar: " + ", ".join(outdated) + "\n")
-    print(f"{len(pages)} páginas {'verificadas' if args.check else 'generadas'}.")
+    print(f"{len(pages)-1} páginas municipales y referencias de portada {'verificadas' if args.check else 'actualizadas'}.")
 
 
 if __name__ == "__main__":

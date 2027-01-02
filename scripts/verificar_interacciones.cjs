@@ -25,13 +25,17 @@ class Element {
   click() {this.fire('click');}
   getBoundingClientRect() {return {top: 500};}
 }
-for (const [slug,info] of Object.entries(data)) {
+const cases = [
+  ['index', {city:'Oriente Antioqueño', title:'Mariachi en Rionegro | Serenatas y Eventos - Mariachi Querétaro'}],
+  ...Object.entries(data)
+];
+for (const [slug,info] of cases) {
   const ids = Object.fromEntries(['navbar','date','contactForm','closeReviewBanner','googleReviewBanner','cookieBanner','acceptCookies','rejectCookies'].map(x=>[x,new Element()]));
   const nav = new Element(), menu = new Element(), anchor = new Element(), target = new Element(), wa = new Element();
   anchor.attrs.href='#repertorio';
   const docEvents = new Element(), winEvents = new Element();
   const sent=[], alerts=[], timers=[], tags=[], storage={};
-  const title = 'Mariachi en '+info.city+', Antioquia | Serenatas - Mariachi Querétaro';
+  const title = info.title || 'Mariachi en '+info.city+', Antioquia | Serenatas - Mariachi Querétaro';
   const document = {
     title, body: {dataset:{municipio:info.city}},
     head: {appendChild: x=>tags.push(x)}, createElement: name=>({tagName:name}),
@@ -70,13 +74,14 @@ for (const [slug,info] of Object.entries(data)) {
   wa.click();assert(context.dataLayer.some(x=>x[1]==='whatsapp_click'&&x[2].event_label==='solicitud_mariachi'));
   const form=ids.contactForm;
   form.eventType={selectedOptions:[{text:'Cumpleaños'}]};
-  form.values={name:'Prueba',phone:'3000000000',email:'',date:'2000-01-01',location:info.city,message:'Prueba offline'};
+  form.values={name:'Prueba',phone:'3000000000',email:'',date:'2000-01-01',location:slug==='index'?'Rionegro, Llanogrande':info.city,message:'Prueba offline'};
   form.reset=()=>{form.resetDone=true};
   form.fire('submit');assert.equal(sent.length,0);assert(alerts.length);
   form.values.date=ids.date.min;form.fire('submit');
   assert.equal(sent.length,1);
   const url=new URL(sent[0][0]);assert.equal(url.hostname,'wa.me');assert.equal(url.pathname,'/573012710046');
   assert(url.searchParams.get('text').includes('Solicitud de Mariachi - '+info.city));
+  assert(url.searchParams.get('text').includes('*Ubicación:* '+form.values.location));
   assert(context.dataLayer.some(x=>x[1]==='whatsapp_click'&&x[2].event_label==='formulario_mariachi'));
   assert(form.resetDone);assert.equal(tags.length,1);
   console.log('PASS',slug);
